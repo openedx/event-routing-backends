@@ -1,6 +1,13 @@
 version = 1
 revision = 5
 requires-python = ">=3.12"
+resolution-markers = [
+    "python_full_version >= '3.13' and extra != 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-test'",
+    "python_full_version < '3.13' and extra != 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-test'",
+    "extra != 'group-26-edx-event-routing-backends-ci' and extra != 'group-26-edx-event-routing-backends-dev' and extra == 'group-26-edx-event-routing-backends-django42' and extra != 'group-26-edx-event-routing-backends-doc' and extra != 'group-26-edx-event-routing-backends-quality' and extra != 'group-26-edx-event-routing-backends-test'",
+    "python_full_version >= '3.13' and extra != 'group-26-edx-event-routing-backends-django42' and extra != 'group-26-edx-event-routing-backends-test'",
+    "python_full_version < '3.13' and extra != 'group-26-edx-event-routing-backends-django42' and extra != 'group-26-edx-event-routing-backends-test'",
+]
 conflicts = [[
     { package = "edx-event-routing-backends", group = "django42" },
     { package = "edx-event-routing-backends", group = "test" },
@@ -29,7 +36,7 @@ name = "accessible-pygments"
 version = "0.0.5"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "pygments" },
+    { name = "pygments", marker = "python_full_version >= '3.13'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/bc/c1/bbac6a50d02774f91572938964c582fff4270eee73ab822a4aeea4d8b11b/accessible_pygments-0.0.5.tar.gz", hash = "sha256:40918d3e6a2b619ad424cb91e556bd3bd8865443d9f22f1dcdf79e33c8046872", size = 1377899, upload-time = "2024-05-10T11:23:10.216Z" }
 wheels = [
@@ -38,8 +45,23 @@ wheels = [
 
 [[package]]
 name = "alabaster"
+version = "0.7.16"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version < '3.13'",
+]
+sdist = { url = "https://files.pythonhosted.org/packages/c9/3e/13dd8e5ed9094e734ac430b5d0eb4f2bb001708a8b7856cbf8e084e001ba/alabaster-0.7.16.tar.gz", hash = "sha256:75a8b99c28a5dad50dd7f8ccdd447a121ddb3892da9e53d1ca5cca3106d58d65", size = 23776, upload-time = "2024-01-10T00:56:10.189Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/32/34/d4e1c02d3bee589efb5dfa17f88ea08bdb3e3eac12bc475462aec52ed223/alabaster-0.7.16-py3-none-any.whl", hash = "sha256:b46733c07dce03ae4e150330b975c75737fa60f0a7c591b6c8bf4928a28e2c92", size = 13511, upload-time = "2024-01-10T00:56:08.388Z" },
+]
+
+[[package]]
+name = "alabaster"
 version = "1.0.0"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.13'",
+]
 sdist = { url = "https://files.pythonhosted.org/packages/a6/f8/d9c74d0daf3f742840fd818d69cfae176fa332022fd44e3469487d5a9420/alabaster-1.0.0.tar.gz", hash = "sha256:c00dca57bca26fa62a6d7d0a9fcce65f3e026e9bfe33e9c538fd3fbb2144fd9e", size = 24210, upload-time = "2024-07-26T18:15:03.762Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/7e/b3/6b4067be973ae96ba0d615946e314c5ae35f9f993eca561b356540bb0c2b/alabaster-1.0.0-py3-none-any.whl", hash = "sha256:fc6786402dc3fcb2de3cabd5fe455a2db534b371124f1f21de8731783dec828b", size = 13929, upload-time = "2024-07-26T18:15:02.05Z" },
@@ -193,7 +215,7 @@ name = "cffi"
 version = "2.1.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "pycparser", marker = "implementation_name != 'PyPy'" },
+    { name = "pycparser", marker = "implementation_name != 'PyPy' or (extra == 'group-26-edx-event-routing-backends-ci' and extra == 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-dev' and extra == 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-doc') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-quality') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-test')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/9e/ef/008a1939e372c06329a3fce4279c02f328488f3526744906eeec3da7ad5f/cffi-2.1.1.tar.gz", hash = "sha256:dd31f52ea1086513bb9df30f8fcee9b8918323ae067a3d5b78bc826a000712be", size = 530807, upload-time = "2026-08-03T21:21:18.939Z" }
 wheels = [
@@ -633,7 +655,7 @@ name = "cryptography"
 version = "50.0.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "cffi", marker = "platform_python_implementation != 'PyPy'" },
+    { name = "cffi", marker = "platform_python_implementation != 'PyPy' or (extra == 'group-26-edx-event-routing-backends-ci' and extra == 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-dev' and extra == 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-doc') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-quality') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-test')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/9d/af/182eb91b0df3fe75c4d9f26fe70684569566745f6ba7e5c9c73a862c5252/cryptography-50.0.2.tar.gz", hash = "sha256:7b46165bb56eb4704e2eaaf86f3c940d19154535d9b0ca7d6d590b04060e00d5", size = 880623, upload-time = "2026-09-30T15:30:04.884Z" }
 wheels = [
@@ -751,9 +773,13 @@ wheels = [
 name = "django"
 version = "5.2.18"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.13'",
+    "python_full_version < '3.13'",
+]
 dependencies = [
-    { name = "asgiref" },
-    { name = "sqlparse" },
+    { name = "asgiref", marker = "extra == 'group-26-edx-event-routing-backends-ci' or extra == 'group-26-edx-event-routing-backends-dev' or extra != 'group-26-edx-event-routing-backends-django42' or extra == 'group-26-edx-event-routing-backends-doc' or extra == 'group-26-edx-event-routing-backends-quality' or extra == 'group-26-edx-event-routing-backends-test'" },
+    { name = "sqlparse", marker = "extra == 'group-26-edx-event-routing-backends-ci' or extra == 'group-26-edx-event-routing-backends-dev' or extra != 'group-26-edx-event-routing-backends-django42' or extra == 'group-26-edx-event-routing-backends-doc' or extra == 'group-26-edx-event-routing-backends-quality' or extra == 'group-26-edx-event-routing-backends-test'" },
     { name = "tzdata", marker = "(sys_platform == 'win32' and extra != 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-ci' and extra == 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-dev' and extra == 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-doc') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-quality') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-test')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/85/fe/79e692b430c7721bf4b812c328bfe687e73e3f28f56611a6a18a97e887cc/django-5.2.18.tar.gz", hash = "sha256:461c5dd06d2ea16bd5ca37d3f46e4def1d6b0fe7588c6f4e2119517bb0af8b2d", size = 10910238, upload-time = "2026-10-06T13:01:09.371Z" }
@@ -834,6 +860,10 @@ wheels = [
 name = "django-redis"
 version = "7.0.0"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.13'",
+    "python_full_version < '3.13'",
+]
 dependencies = [
     { name = "django", version = "5.2.18", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-26-edx-event-routing-backends-ci' or extra == 'group-26-edx-event-routing-backends-dev' or extra != 'group-26-edx-event-routing-backends-django42' or extra == 'group-26-edx-event-routing-backends-doc' or extra == 'group-26-edx-event-routing-backends-quality' or extra == 'group-26-edx-event-routing-backends-test'" },
     { name = "redis", marker = "extra == 'group-26-edx-event-routing-backends-ci' or extra == 'group-26-edx-event-routing-backends-dev' or extra != 'group-26-edx-event-routing-backends-django42' or extra == 'group-26-edx-event-routing-backends-doc' or extra == 'group-26-edx-event-routing-backends-quality' or extra == 'group-26-edx-event-routing-backends-test'" },
@@ -873,6 +903,10 @@ wheels = [
 name = "djangorestframework"
 version = "3.18.3"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.13'",
+    "python_full_version < '3.13'",
+]
 dependencies = [
     { name = "django", version = "5.2.18", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-26-edx-event-routing-backends-ci' or extra == 'group-26-edx-event-routing-backends-dev' or extra != 'group-26-edx-event-routing-backends-django42' or extra == 'group-26-edx-event-routing-backends-doc' or extra == 'group-26-edx-event-routing-backends-quality' or extra == 'group-26-edx-event-routing-backends-test'" },
 ]
@@ -892,7 +926,7 @@ wheels = [
 
 [[package]]
 name = "doc8"
-version = "2.0.0"
+version = "0.11.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "docutils" },
@@ -900,18 +934,18 @@ dependencies = [
     { name = "restructuredtext-lint" },
     { name = "stevedore" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/92/91/88bb55225046a2ee9c2243d47346c78d2ed861c769168f451568625ad670/doc8-2.0.0.tar.gz", hash = "sha256:1267ad32758971fbcf991442417a3935c7bc9e52550e73622e0e56ba55ea1d40", size = 28436, upload-time = "2025-06-13T13:08:53.174Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/e0/38/af1889fbcfae4b66eb936f0f43ceaa315b19b8d4ae1123e1bcab0d9d0738/doc8-0.11.2.tar.gz", hash = "sha256:c35a231f88f15c204659154ed3d499fa4d402d7e63d41cba7b54cf5e646123ab", size = 25898, upload-time = "2022-05-17T18:40:11.627Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/a2/e9/90b7d243364d3dce38c8c2a1b8c103d7a8d1383c2b24c735fae0eee038dd/doc8-2.0.0-py3-none-any.whl", hash = "sha256:9862710027f793c25f9b1899150660e4bf1d4c9a6738742e71f32011e2e3f590", size = 25861, upload-time = "2025-06-13T13:08:51.839Z" },
+    { url = "https://files.pythonhosted.org/packages/73/c5/cab73b9e5d381a8fb4823ac99952cbf69fc45bb62774b89d772c5c389159/doc8-0.11.2-py3-none-any.whl", hash = "sha256:9187da8c9f115254bbe34f74e2bbbdd3eaa1b9e92efd19ccac7461e347b5055c", size = 24997, upload-time = "2022-05-17T18:40:09.66Z" },
 ]
 
 [[package]]
 name = "docutils"
-version = "0.21.2"
+version = "0.23.1"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/ae/ed/aefcc8cd0ba62a0560c3c18c33925362d46c6075480bfa4df87b28e169a9/docutils-0.21.2.tar.gz", hash = "sha256:3a6b18732edf182daa3cd12775bbb338cf5691468f91eeeb109deff6ebfa986f", size = 2204444, upload-time = "2024-04-23T18:57:18.24Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/aa/ff/f2b6db8d41a56842f480de6ee43f5112f5b40981d99327d3733731b1c376/docutils-0.23.1.tar.gz", hash = "sha256:8a83ac8810e41228b6f20e96a183abd2460a1757f78e2603e3d4b31fe7d29622", size = 2304939, upload-time = "2026-12-01T15:56:28.485Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/8f/d7/9322c609343d929e75e7e5e6255e614fcc67572cfd083959cdef3b7aad79/docutils-0.21.2-py3-none-any.whl", hash = "sha256:dafca5b9e384f0e419294eb4d2ff9fa826435bf15f15b7bd45723e8ad76811b2", size = 587408, upload-time = "2024-04-23T18:57:14.835Z" },
+    { url = "https://files.pythonhosted.org/packages/be/fd/feddc9e9b09e73ae49bca0e684b3ac24527e8d14b19acdebb5d9ca25599d/docutils-0.23.1-py3-none-any.whl", hash = "sha256:08633ce67a7bf227823a363043f0b0e7b6d731e473276349f3a44f5cba39b0e4", size = 634982, upload-time = "2026-12-01T15:56:22.876Z" },
 ]
 
 [[package]]
@@ -1023,8 +1057,10 @@ dev = [
     { name = "pytest-cov" },
     { name = "pytest-django" },
     { name = "setuptools" },
-    { name = "sphinx" },
-    { name = "sphinx-book-theme" },
+    { name = "sphinx", version = "3.5.3", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.13' and extra != 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-ci' and extra == 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-dev' and extra == 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-doc') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-quality') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-test')" },
+    { name = "sphinx", version = "9.2.0", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.13' and extra != 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-ci' and extra == 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-dev' and extra == 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-doc') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-quality') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-test')" },
+    { name = "sphinx-book-theme", version = "0.3.3", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.13' and extra != 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-ci' and extra == 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-dev' and extra == 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-doc') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-quality') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-test')" },
+    { name = "sphinx-book-theme", version = "1.4.0", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.13' and extra != 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-ci' and extra == 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-dev' and extra == 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-doc') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-quality') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-test')" },
     { name = "tox" },
     { name = "tox-uv" },
     { name = "twine" },
@@ -1049,8 +1085,10 @@ doc = [
     { name = "mock" },
     { name = "pytest-cov" },
     { name = "pytest-django" },
-    { name = "sphinx" },
-    { name = "sphinx-book-theme" },
+    { name = "sphinx", version = "3.5.3", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.13' and extra != 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-ci' and extra == 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-dev' and extra == 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-doc') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-quality') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-test')" },
+    { name = "sphinx", version = "9.2.0", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.13' and extra != 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-ci' and extra == 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-dev' and extra == 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-doc') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-quality') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-test')" },
+    { name = "sphinx-book-theme", version = "0.3.3", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version < '3.13' and extra != 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-ci' and extra == 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-dev' and extra == 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-doc') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-quality') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-test')" },
+    { name = "sphinx-book-theme", version = "1.4.0", source = { registry = "https://pypi.org/simple" }, marker = "(python_full_version >= '3.13' and extra != 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-ci' and extra == 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-dev' and extra == 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-doc') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-quality') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-test')" },
     { name = "twine" },
 ]
 quality = [
@@ -1294,6 +1332,10 @@ wheels = [
 name = "event-tracking"
 version = "4.1.5"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.13'",
+    "python_full_version < '3.13'",
+]
 dependencies = [
     { name = "celery", marker = "extra == 'group-26-edx-event-routing-backends-ci' or extra == 'group-26-edx-event-routing-backends-dev' or extra != 'group-26-edx-event-routing-backends-django42' or extra == 'group-26-edx-event-routing-backends-doc' or extra == 'group-26-edx-event-routing-backends-quality' or extra == 'group-26-edx-event-routing-backends-test'" },
     { name = "django", version = "5.2.18", source = { registry = "https://pypi.org/simple" }, marker = "extra == 'group-26-edx-event-routing-backends-ci' or extra == 'group-26-edx-event-routing-backends-dev' or extra != 'group-26-edx-event-routing-backends-django42' or extra == 'group-26-edx-event-routing-backends-doc' or extra == 'group-26-edx-event-routing-backends-quality' or extra == 'group-26-edx-event-routing-backends-test'" },
@@ -1326,7 +1368,7 @@ name = "faker"
 version = "40.43.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "tzdata", marker = "sys_platform == 'win32'" },
+    { name = "tzdata", marker = "sys_platform == 'win32' or (extra == 'group-26-edx-event-routing-backends-ci' and extra == 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-dev' and extra == 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-doc') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-quality') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-test')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/33/6c/b8793efc2f00a912ef17cf0b61b717cddf34607499efcb8a32238c119368/faker-40.43.0.tar.gz", hash = "sha256:02fae4327c03a4a6315e1b428a3878f435bfc276c93435ea349b95c0c9372361", size = 2032713, upload-time = "2026-10-09T20:06:29.652Z" }
 wheels = [
@@ -2047,17 +2089,37 @@ wheels = [
 
 [[package]]
 name = "pydata-sphinx-theme"
+version = "0.8.0"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version < '3.13'",
+]
+dependencies = [
+    { name = "beautifulsoup4", marker = "python_full_version < '3.13'" },
+    { name = "docutils", marker = "python_full_version < '3.13'" },
+    { name = "sphinx", version = "3.5.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/fc/d6/3921de802cf1ee771f0e76c9068b52498aeb8eeec6b830ff931c81c7ecf3/pydata_sphinx_theme-0.8.0.tar.gz", hash = "sha256:9f72015d9c572ea92e3007ab221a8325767c426783b6b9941813e65fa988dc90", size = 1123746, upload-time = "2022-01-15T19:25:25.712Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/91/26/0694318d46c7d90ab602ae27b24431e939f1600f9a4c69d1e727ec57289f/pydata_sphinx_theme-0.8.0-py3-none-any.whl", hash = "sha256:fbcbb833a07d3ad8dd997dd40dc94da18d98b41c68123ab0182b58fe92271204", size = 3284997, upload-time = "2022-01-15T19:25:23.807Z" },
+]
+
+[[package]]
+name = "pydata-sphinx-theme"
 version = "0.20.0"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.13'",
+]
 dependencies = [
-    { name = "accessible-pygments" },
-    { name = "babel" },
-    { name = "beautifulsoup4" },
-    { name = "docutils" },
-    { name = "jinja2" },
-    { name = "pygments" },
-    { name = "requests" },
-    { name = "sphinx" },
+    { name = "accessible-pygments", marker = "python_full_version >= '3.13'" },
+    { name = "babel", marker = "python_full_version >= '3.13'" },
+    { name = "beautifulsoup4", marker = "python_full_version >= '3.13'" },
+    { name = "docutils", marker = "python_full_version >= '3.13'" },
+    { name = "jinja2", marker = "python_full_version >= '3.13'" },
+    { name = "pygments", marker = "python_full_version >= '3.13'" },
+    { name = "requests", marker = "python_full_version >= '3.13'" },
+    { name = "sphinx", version = "9.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/ae/8e/add936feaaa9dade7d5b87c6852566d85e518b38ad32224dea32ef958984/pydata_sphinx_theme-0.20.0.tar.gz", hash = "sha256:0da172d41e19a66de875f4002f7054b385372ec65763852193791e658d50bb4a", size = 5004756, upload-time = "2026-07-09T09:09:14.693Z" }
 wheels = [
@@ -2195,7 +2257,7 @@ name = "pynacl"
 version = "1.6.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "cffi", marker = "platform_python_implementation != 'PyPy'" },
+    { name = "cffi", marker = "platform_python_implementation != 'PyPy' or (extra == 'group-26-edx-event-routing-backends-ci' and extra == 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-dev' and extra == 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-doc') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-quality') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-test')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/d9/9a/4019b524b03a13438637b11538c82781a5eda427394380381af8f04f467a/pynacl-1.6.2.tar.gz", hash = "sha256:018494d6d696ae03c7e656e5e74cdfd8ea1326962cc401bcf018f1ed8436811c", size = 3511692, upload-time = "2026-01-01T17:48:10.851Z" }
 wheels = [
@@ -2251,7 +2313,7 @@ name = "pytest"
 version = "9.1.1"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "colorama", marker = "sys_platform == 'win32'" },
+    { name = "colorama", marker = "sys_platform == 'win32' or (extra == 'group-26-edx-event-routing-backends-ci' and extra == 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-dev' and extra == 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-doc') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-quality') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-test')" },
     { name = "iniconfig" },
     { name = "packaging" },
     { name = "pluggy" },
@@ -2532,39 +2594,93 @@ wheels = [
 
 [[package]]
 name = "sphinx"
-version = "9.1.0"
+version = "3.5.3"
 source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "alabaster" },
-    { name = "babel" },
-    { name = "colorama", marker = "sys_platform == 'win32'" },
-    { name = "docutils" },
-    { name = "imagesize" },
-    { name = "jinja2" },
-    { name = "packaging" },
-    { name = "pygments" },
-    { name = "requests" },
-    { name = "roman-numerals" },
-    { name = "snowballstemmer" },
-    { name = "sphinxcontrib-applehelp" },
-    { name = "sphinxcontrib-devhelp" },
-    { name = "sphinxcontrib-htmlhelp" },
-    { name = "sphinxcontrib-jsmath" },
-    { name = "sphinxcontrib-qthelp" },
-    { name = "sphinxcontrib-serializinghtml" },
+resolution-markers = [
+    "python_full_version < '3.13'",
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/cd/bd/f08eb0f4eed5c83f1ba2a3bd18f7745a2b1525fad70660a1c00224ec468a/sphinx-9.1.0.tar.gz", hash = "sha256:7741722357dd75f8190766926071fed3bdc211c74dd2d7d4df5404da95930ddb", size = 8718324, upload-time = "2025-12-31T15:09:27.646Z" }
+dependencies = [
+    { name = "alabaster", version = "0.7.16", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
+    { name = "babel", marker = "python_full_version < '3.13'" },
+    { name = "colorama", marker = "python_full_version < '3.13' and sys_platform == 'win32'" },
+    { name = "docutils", marker = "python_full_version < '3.13'" },
+    { name = "imagesize", marker = "python_full_version < '3.13'" },
+    { name = "jinja2", marker = "python_full_version < '3.13'" },
+    { name = "packaging", marker = "python_full_version < '3.13'" },
+    { name = "pygments", marker = "python_full_version < '3.13'" },
+    { name = "requests", marker = "python_full_version < '3.13'" },
+    { name = "setuptools", marker = "python_full_version < '3.13'" },
+    { name = "snowballstemmer", marker = "python_full_version < '3.13'" },
+    { name = "sphinxcontrib-applehelp", marker = "python_full_version < '3.13'" },
+    { name = "sphinxcontrib-devhelp", marker = "python_full_version < '3.13'" },
+    { name = "sphinxcontrib-htmlhelp", marker = "python_full_version < '3.13'" },
+    { name = "sphinxcontrib-jsmath", marker = "python_full_version < '3.13'" },
+    { name = "sphinxcontrib-qthelp", marker = "python_full_version < '3.13'" },
+    { name = "sphinxcontrib-serializinghtml", marker = "python_full_version < '3.13'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/47/8c/b8edf8b293613057355d45365201d9e98560a484a9c177934a6f25115826/Sphinx-3.5.3.tar.gz", hash = "sha256:ce9c228456131bab09a3d7d10ae58474de562a6f79abb3dc811ae401cf8c1abc", size = 5907994, upload-time = "2021-03-20T14:03:51.613Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/73/f7/b1884cb3188ab181fc81fa00c266699dab600f927a964df02ec3d5d1916a/sphinx-9.1.0-py3-none-any.whl", hash = "sha256:c84fdd4e782504495fe4f2c0b3413d6c2bf388589bb352d439b2a3bb99991978", size = 3921742, upload-time = "2025-12-31T15:09:25.561Z" },
+    { url = "https://files.pythonhosted.org/packages/47/df/e29b7ea618ed58fd358dd298a48f7e8e89df66715ffa1151d99ddd772b0d/Sphinx-3.5.3-py3-none-any.whl", hash = "sha256:3f01732296465648da43dec8fb40dc451ba79eb3e2cc5c6d79005fd98197107d", size = 2777095, upload-time = "2021-03-20T14:03:48.875Z" },
+]
+
+[[package]]
+name = "sphinx"
+version = "9.2.0"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.13'",
+]
+dependencies = [
+    { name = "alabaster", version = "1.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
+    { name = "babel", marker = "python_full_version >= '3.13'" },
+    { name = "colorama", marker = "python_full_version >= '3.13' and sys_platform == 'win32'" },
+    { name = "docutils", marker = "python_full_version >= '3.13'" },
+    { name = "imagesize", marker = "python_full_version >= '3.13'" },
+    { name = "jinja2", marker = "python_full_version >= '3.13'" },
+    { name = "packaging", marker = "python_full_version >= '3.13'" },
+    { name = "pygments", marker = "python_full_version >= '3.13'" },
+    { name = "requests", marker = "python_full_version >= '3.13'" },
+    { name = "roman-numerals", marker = "python_full_version >= '3.13'" },
+    { name = "snowballstemmer", marker = "python_full_version >= '3.13'" },
+    { name = "sphinxcontrib-applehelp", marker = "python_full_version >= '3.13'" },
+    { name = "sphinxcontrib-devhelp", marker = "python_full_version >= '3.13'" },
+    { name = "sphinxcontrib-htmlhelp", marker = "python_full_version >= '3.13'" },
+    { name = "sphinxcontrib-jsmath", marker = "python_full_version >= '3.13'" },
+    { name = "sphinxcontrib-qthelp", marker = "python_full_version >= '3.13'" },
+    { name = "sphinxcontrib-serializinghtml", marker = "python_full_version >= '3.13'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/64/d4/413466f0be8b1cb0e3e43893a148b96d7462d0923d82b4166b21afc5f30c/sphinx-9.2.0.tar.gz", hash = "sha256:90470459f3cab15d9dfed146c71cf77694b0445df17b2e0e69059cb9f7fc9ee4", size = 8782438, upload-time = "2026-10-21T00:05:15.019Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/c4/28/a0c50761cd215b7042f4bc617a6bc5c0cd7be62f75bc908e169e28a4d21e/sphinx-9.2.0-py3-none-any.whl", hash = "sha256:4c3ec13b612712c0d3ce4cbdd9e3eb91e68577e07a8e31f32f21cf178453578c", size = 3925388, upload-time = "2026-10-21T00:05:12.241Z" },
+]
+
+[[package]]
+name = "sphinx-book-theme"
+version = "0.3.3"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version < '3.13'",
+]
+dependencies = [
+    { name = "pydata-sphinx-theme", version = "0.8.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
+    { name = "pyyaml", marker = "python_full_version < '3.13'" },
+    { name = "sphinx", version = "3.5.3", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.13'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/7c/e7/6cad0c4e1f6565bfbd5c707c85c1dd4b6fa45e1af0bcdb1958fd0c11535d/sphinx_book_theme-0.3.3.tar.gz", hash = "sha256:0ec36208ff14c6d6bf8aee1f1f8268e0c6e2bfa3cef6e41143312b25275a6217", size = 273932, upload-time = "2022-07-17T06:54:15.661Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/41/c6/f9540a1b963d396c5186c194c34a0779e06138fbb6b4a28d8b8c3533ec3d/sphinx_book_theme-0.3.3-py3-none-any.whl", hash = "sha256:9685959dbbb492af005165ef1b9229fdd5d5431580ac181578beae3b4d012d91", size = 345655, upload-time = "2022-07-17T06:54:13.66Z" },
 ]
 
 [[package]]
 name = "sphinx-book-theme"
 version = "1.4.0"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.13'",
+]
 dependencies = [
-    { name = "pydata-sphinx-theme" },
-    { name = "sphinx" },
+    { name = "pydata-sphinx-theme", version = "0.20.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
+    { name = "sphinx", version = "9.2.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.13'" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/e9/8a/cb008736682b3974cae6925c54939792fe56f5a167e37984cb45d8a85d8a/sphinx_book_theme-1.4.0.tar.gz", hash = "sha256:fee3cd70573d9a8cd4ab380a3cb1f11139c24dcaa2cf47d06d7f924f1b44eaff", size = 406113, upload-time = "2026-07-19T21:23:54.183Z" }
 wheels = [
@@ -2773,7 +2889,7 @@ name = "tzlocal"
 version = "5.4.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
-    { name = "tzdata", marker = "sys_platform == 'win32'" },
+    { name = "tzdata", marker = "sys_platform == 'win32' or (extra == 'group-26-edx-event-routing-backends-ci' and extra == 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-dev' and extra == 'group-26-edx-event-routing-backends-django42') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-doc') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-quality') or (extra == 'group-26-edx-event-routing-backends-django42' and extra == 'group-26-edx-event-routing-backends-test')" },
 ]
 sdist = { url = "https://files.pythonhosted.org/packages/81/5b/879b2f932adfa7a053c360d50bc896c977fa6426109185f7c12ebdd0cb9d/tzlocal-5.4.4.tar.gz", hash = "sha256:8dbb8660838688a7b6ba4fed31d18dedf842afb4d47ca050d6d891c2c15f3be4", size = 31170, upload-time = "2026-06-29T08:03:40.026Z" }
 wheels = [
