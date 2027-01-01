@@ -23,7 +23,7 @@ CALIPER_EVENTS_ENABLED = SettingToggle("CALIPER_EVENTS_ENABLED", default=False)
 
 # .. toggle_name: CALIPER_EVENT_LOGGING_ENABLED
 # .. toggle_implementation: SettingToggle
-# .. toggle_default: True
+# .. toggle_default: False
 # .. toggle_description: Determines whether every generated xAPI statement
 #   gets logged to the "caliper_tracking" logger.
 # .. toggle_warning: There is a performance cost to this flag related to
@@ -32,4 +32,4 @@ CALIPER_EVENTS_ENABLED = SettingToggle("CALIPER_EVENTS_ENABLED", default=False)
 #   for debugging.
 # .. toggle_use_cases: circuit_breaker
 # .. toggle_creation_date: 2023-06-13
-CALIPER_EVENT_LOGGING_ENABLED = SettingToggle("CALIPER_EVENT_LOGGING_ENABLED", default=True)
+CALIPER_EVENT_LOGGING_ENABLED = SettingToggle("CALIPER_EVENT_LOGGING_ENABLED", default=False)

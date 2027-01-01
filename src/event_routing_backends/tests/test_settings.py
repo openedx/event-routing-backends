@@ -47,7 +47,7 @@ class TestPluginSettings(TestCase):
         self.assertFalse(settings.CALIPER_EVENTS_ENABLED)
         self.assertFalse(settings.CALIPER_EVENT_LOGGING_ENABLED)
         self.assertTrue(settings.XAPI_EVENTS_ENABLED)
-        self.assertTrue(settings.XAPI_EVENT_LOGGING_ENABLED)
+        self.assertFalse(settings.XAPI_EVENT_LOGGING_ENABLED)
 
     def test_devstack_settings(self):
         """
@@ -61,7 +61,7 @@ class TestPluginSettings(TestCase):
         self.assertFalse(settings.CALIPER_EVENTS_ENABLED)
         self.assertFalse(settings.CALIPER_EVENT_LOGGING_ENABLED)
         self.assertTrue(settings.XAPI_EVENTS_ENABLED)
-        self.assertTrue(settings.XAPI_EVENT_LOGGING_ENABLED)
+        self.assertFalse(settings.XAPI_EVENT_LOGGING_ENABLED)
 
     def test_production_settings(self):
         """

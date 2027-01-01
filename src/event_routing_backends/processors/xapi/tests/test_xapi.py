@@ -48,6 +48,7 @@ class TestXApiProcessor(SimpleTestCase):
             'There was an error while trying to transform event "sentinel.name" using XApiProcessor'
             ' processor. Error: Generic Error')
 
+    @override_settings(XAPI_EVENT_LOGGING_ENABLED=True)
     @patch(
         'event_routing_backends.processors.xapi.transformer_processor.XApiTransformersRegistry.get_transformer'
     )
@@ -63,6 +64,7 @@ class TestXApiProcessor(SimpleTestCase):
 
         self.assertIn(call.info(transformed_event.to_json()), mocked_logger.mock_calls)
 
+    @override_settings(XAPI_EVENT_LOGGING_ENABLED=True)
     @patch(
         'event_routing_backends.processors.xapi.transformer_processor.XApiTransformersRegistry.get_transformer'
     )
