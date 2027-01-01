@@ -52,6 +52,7 @@ class TestCaliperProcessor(SimpleTestCase):
             'There was an error while trying to transform event "sentinel.name" using CaliperProcessor'
             ' processor. Error: Error Message')
 
+    @override_settings(CALIPER_EVENT_LOGGING_ENABLED=True)
     @patch(
         'event_routing_backends.processors.caliper.transformer_processor.CaliperTransformersRegistry.get_transformer'
     )

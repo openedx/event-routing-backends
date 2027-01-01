@@ -22,7 +22,7 @@ XAPI_EVENTS_ENABLED = SettingToggle("XAPI_EVENTS_ENABLED", default=False)
 
 # .. toggle_name: XAPI_EVENT_LOGGING_ENABLED
 # .. toggle_implementation: SettingToggle
-# .. toggle_default: True
+# .. toggle_default: False
 # .. toggle_description: Determines whether every generated xAPI statement
 #   gets logged to the "xapi_tracking" logger.
 # .. toggle_warning: There is a performance cost to this flag related to
@@ -31,4 +31,4 @@ XAPI_EVENTS_ENABLED = SettingToggle("XAPI_EVENTS_ENABLED", default=False)
 #   for debugging.
 # .. toggle_use_cases: circuit_breaker
 # .. toggle_creation_date: 2023-06-13
-XAPI_EVENT_LOGGING_ENABLED = SettingToggle("XAPI_EVENT_LOGGING_ENABLED", default=True)
+XAPI_EVENT_LOGGING_ENABLED = SettingToggle("XAPI_EVENT_LOGGING_ENABLED", default=False)
